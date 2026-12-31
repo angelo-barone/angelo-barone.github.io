@@ -125,22 +125,22 @@ dlg.querySelector('.close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target=
 new ResizeObserver(wires).observe(map);addEventListener('load',wires);document.fonts&&document.fonts.ready.then(wires);
 map.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>open_(n.dataset.id,n)));
 
-const C=[['/done','What I have done'],['/about','Who I am'],['/resume','Read or download'],['/my info','Email, LinkedIn and GitHub']];
+const C=[['/projects','What I have done'],['/about','Who I am'],['/resume','Read or download'],['/my info','Email, LinkedIn and GitHub']];
 const HIDDEN=P.map(p=>['/'+p.id,p.short]);
 const $=id=>document.getElementById(id),q=$('q'),menu=$('menu'),chat=$('chat'),log=$('log');
 const hr=new Date().getHours();$('hi').textContent=hr<12?'Good morning.':hr<18?'Good afternoon.':'Good evening.';
 const CONTACT="<nav class=\"contact\"><a href=\"mailto:angelo.f.barone@gmail.com\">angelo.f.barone@gmail.com</a><a href=\"https://www.linkedin.com/in/angelofbarone\">LinkedIn</a><a href=\"https://github.com/angelo-barone\">GitHub</a></nav>";
 function answer(c,bot){const id=c.slice(1);
- if(c==='/done'){const old=map.closest('.bot');if(old&&old!==bot){old.classList.remove('wide');old.innerHTML='<p class="meta">The drawing moved down.</p>'}
+ if(c==='/projects'){const old=map.closest('.bot');if(old&&old!==bot){old.classList.remove('wide');old.innerHTML='<p class="meta">The drawing moved down.</p>'}
   bot.classList.add('wide');bot.append(map);svg.classList.add('draw');setTimeout(()=>{svg.classList.remove('draw');wires()},1500);return}
  const d=document.createElement('div');d.className='detail';
  if(c==='/my info')d.innerHTML='<h2>My info</h2>'+CONTACT;
  else if(c==='/about'||c==='/resume'||P.some(p=>p.id===id))d.innerHTML=detail(id);
- else d.innerHTML='<p>I only know a few commands. Try /done, /about, /resume or /my info.</p>';
+ else d.innerHTML='<p>I only know a few commands. Try /projects, /about, /resume or /my info.</p>';
  bot.append(d)}
 function run(text){text=text.trim();if(!text)return;document.body.classList.remove('start');
  const me=document.createElement('div');me.className='me';me.textContent=text;const bot=document.createElement('div');bot.className='bot';chat.append(me,bot);
- answer(text.toLowerCase().replace(/^\/?/,'/').replace(/^\/(contact|my-?info)$/,'/my info').replace(/^\/projects$/,'/done'),bot);q.value='';hide();wires();
+ answer(text.toLowerCase().replace(/^\/?/,'/').replace(/^\/(contact|my-?info)$/,'/my info').replace(/^\/done$/,'/projects'),bot);q.value='';hide();wires();
  log.scrollTo({top:log.scrollTop+me.getBoundingClientRect().top-log.getBoundingClientRect().top-8,behavior:'smooth'})}
 let items=[],sel=0;
 const say=document.querySelector('.say'),hush=()=>{say.hidden=true};['pointerdown','keydown','click'].forEach(e=>addEventListener(e,hush,{once:true,capture:true}));
